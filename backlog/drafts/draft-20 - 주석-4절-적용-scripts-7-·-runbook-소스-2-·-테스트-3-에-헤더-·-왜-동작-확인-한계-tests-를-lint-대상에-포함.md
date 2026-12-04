@@ -6,6 +6,7 @@ title: >-
 status: Draft
 assignee: []
 created_date: '2026-12-04T06:28:00Z'
+updated_date: '2026-12-04T06:29:00Z'
 labels:
   - docs
   - format
@@ -27,3 +28,38 @@ source-header DRAFT-11(upkeep runbook 소스 헤더 · 표식)은 upkeep 파일�
 ## 하지 않는 것
 sh → py 전환(decision-26, 별도 카드), 동작 변경, md 파일
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 scripts 7 · runbook 소스 2(헤더 새로 넣음) · tests 3 · 새 검사 테스트가 모두 헤더 + 4절을 갖고, .source-header.json 이 tests/** 를 포함하며 'source-header lint --strict' 가 exit 0 이다(B1)
+- [ ] #2 주석 · 설정만 바뀌었다: py 는 ast.dump, sh · c 는 주석 · 빈 줄 뺀 줄이 기준 커밋과 같고 shellcheck · dash -n 통과, pytest 결과가 기준과 같다(B2)
+- [ ] #3 4절 적용을 검사하는 테스트가 tests/ 에 있다(scripts · runbooks · tests 파일의 헤더 · 4절, <ID>#n · #Bk 표식)
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 pytest 기준 · 변경 후 결과와 source-header lint --strict 출력을 Notes 에 첨부
+- [ ] #2 '미검증' · '알려진 한계 없음'으로 적은 파일 목록을 Notes 에 남긴다
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+### Subjective
+유저: 모든 파일에 왜 · 동작 · 확인 · 한계 주석, 저장소마다 카드 한 장. 다섯 번째 저장소 upkeep.
+
+### Objective
+- lint: Q001 7(scripts), H001 2(runbook .py · .c), tests 3 은 lint 대상 밖(.source-header.json include 가 scripts · runbooks 뿐)
+- testFirst: scripts/** 편집 전 다음 AC 표식이 tests/test_* 에 있어야 한다 — 검사 테스트를 먼저 둔다
+- 테스트: pytest tests(30 passed, 2026-11-29 건강 점검)
+- 근거: 각 스크립트 헤더 뒤 설명 · 카드(TASK-1~9 · 19 · 20, archive) · runbooks README · NOTES · troubleshooting-1
+
+### Assessment
+앞 저장소들과 같은 방식. runbook 두 파일은 헤더부터 넣는다(source-header init 이 git 에서 날짜 · 작성자 유도). .c 는 // 접두사.
+
+### Plan
+1. 기준 pytest 결과 저장.
+2. 검사 테스트(tests/test_four_sections.py) 먼저 — 실패 확인.
+3. .source-header.json 에 tests/** 포함, runbook 두 파일 헤더(init), 12개 파일 4절.
+4. lint --strict · 코드 비교 · shellcheck · dash -n · pytest → 커밋 → Notes → Done → PR.
+<!-- SECTION:PLAN:END -->
