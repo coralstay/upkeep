@@ -1,9 +1,9 @@
 ---
-id: DRAFT-20
+id: TASK-10
 title: >-
   주석 4절 적용: scripts 7 · runbook 소스 2 · 테스트 3 에 헤더 · [왜] [동작] [확인] [한계], tests/ 를
   lint 대상에 포함
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-04T06:28:00Z'
 updated_date: '2026-12-04T06:29:00Z'
