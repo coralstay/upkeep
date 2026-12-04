@@ -1,3 +1,19 @@
+// ---
+// title: framing_demo
+// description: SSH 에이전트식 길이 + 본문 프레이밍을 읽기 한 번 = 메시지로 다루는 서버와 제대로 모으는 서버를 비교하는 C 예제
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// task: TASK-10
+// created_date: '2026-11-06'
+// updated_date: '2026-11-06'
+// ---
+// [왜] short read 결함을 Secretive 없이도 보여 주려면, 'read 한 번 = 메시지 하나'로 다루는 서버와 제대로 모으는 서버를 나란히 돌려 볼 최소 예제가
+//   필요했다(troubleshooting-1).
+// [동작] 입력: 없음 → 처리: AF_UNIX SOCK_STREAM 소켓으로 같은 클라이언트 바이트 패턴을 buggy_serve(읽기 한 번을 메시지로 봄, Secretive 4.0.0 방식) ·
+//   fixed_serve(바이트를 모아 완전한 메시지를 뽑고 나머지를 남김 · 길이 상한, OpenSSH 방식)에 보냄 → 출력: 서버별 처리 결과
+// [확인] 미검증 — 자동 테스트가 없다. 2026-11-29 건강 점검에서 cc -Wall 로 경고 없이 컴파일됐다(troubleshooting 저장소 사본).
+// [한계] 프레이밍 동작만 흉내 낸다 — 실제 SSH 에이전트 프로토콜 메시지는 쓰지 않는다.
 /*
  * framing_demo.c - SSH agent style framing (uint32 big-endian length + body)
  * over an AF_UNIX SOCK_STREAM socket.

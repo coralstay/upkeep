@@ -1,4 +1,21 @@
 #!/usr/bin/env python3
+# ---
+# title: secretive_short_read_repro
+# description: Secretive SSH 에이전트의 short read 결함을 stock OpenSSH 클라이언트로 재현하는 스크립트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# task: TASK-10
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
+# [왜] Secretive SSH 에이전트로 커밋 서명 · 접속이 가끔 'communication with agent failed' 로 실패했다. 원인(에이전트가 읽기 한 번을 메시지 하나로 보는
+#   short read)을 재현해 보여 줄 스크립트가 필요했다(troubleshooting-1).
+# [동작] 입력: Secretive 공개 키 · --runs · --delay · --control-ssh-agent → 처리: ssh-keygen 과 에이전트 사이에 중계를 두고 메시지를 길이
+#   4바이트와 본문 두 번으로 나눠 보냄, 틈 없는 중계 · 직접 연결과 비교(선택: OpenSSH ssh-agent 대조군) → 출력: 경우별 성공 · 실패 수
+# [확인] 미검증 — 자동 테스트가 없다. 2026-11-29 건강 점검에서 python 문법만 확인했다(troubleshooting 저장소 사본). 재현 결과는 troubleshooting-1
+#   문서에 있다.
+# [한계] macOS · Secretive 가 있어야 재현된다. 실행하면 실제 에이전트에 서명 요청을 보낸다.
 """Reproduce "communication with agent failed" from Secretive with the stock OpenSSH client.
 
 A relay sits between ssh-keygen and the agent. It forwards bytes unchanged, except that

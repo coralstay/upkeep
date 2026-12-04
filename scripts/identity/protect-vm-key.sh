@@ -8,6 +8,10 @@
 # created_date: '2026-11-06'
 # updated_date: '2026-11-06'
 # ---
+# [왜] VM 접속 키(rocky-dev)가 암호 없이 디스크에 있었다(옛 TASK-19 AC #10, 지금 upkeep TASK-2).
+# [동작] 입력: VM 접속 키 파일 → 처리: 키에 암호를 걸고 ~/.ssh/config 에 macOS 키체인으로 열리게 설정(여러 번 실행해도 안전) → 출력: 바뀐 키 · 설정
+# [확인] 미검증 — 자동 테스트가 없다. 실사용: 2026-11 유저가 실행.
+# [한계] 다른 도구가 VM 접속 설정을 다시 만들며 이 설정을 덮을 수 있다 — toy-project _vm.sh 가 UseKeychain 을 빼고 새 키를 암호 없이 만든다(DRAFT-14).
 # TASK-19 AC #10: VM 접속 키(rocky-dev)에 암호를 걸고 macOS 키체인으로 열리게 한다. 여러 번 실행해도 안전하다.
 set -eu
 K="$HOME/.ssh/rocky-dev_ed25519"

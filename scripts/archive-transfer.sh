@@ -8,6 +8,13 @@
 # created_date: '2026-11-06'
 # updated_date: '2026-11-06'
 # ---
+# [왜] 저장소를 깨끗한 이력으로 다시 시작하려면, 옛 이력을 지우지 않고 보관해 둘 곳이 필요했다. 같은 이름으로 새 저장소를 만들 수 있게 coralstay 계정을 비워야 했다(옛 TASK-20
+#   2단계, 지금 upkeep TASK-4).
+# [동작] 입력: 백업 폴더의 archive-baseline.tsv(옮길 저장소 · 옮기기 전 PR · 이슈 · 릴리스 수) → 처리: 저장소마다 coralstay-archive 조직으로
+#   transfer → 보일 때까지 대기 → Archived 로 바꿈(이미 옮겼거나 Archived 면 건너뜀) → 출력: 옮기기 전후 비교 표(같음 · 다름)
+# [확인] 미검증 — 자동 테스트가 없다. 실사용: 2026-11 저장소 18개 이전에 유저가 실행했고, 보관 뒤 PR · 이슈 수가 이전 전과 같음을 수동 검증으로 남겼다(upkeep TASK-4
+#   AC #2).
+# [한계] 외부 상태(GitHub)를 바꾸므로 유저가 직접 실행한다. 옮긴 뒤 옛 주소가 보관본으로 자동 연결돼 gh repo view 로는 '비었는지' 알 수 없다(DRAFT-2).
 # TASK-20 2단계: coralstay 계정의 저장소 18개를 coralstay-archive 조직으로 옮기고(transfer) Archived(읽기 전용)로 바꾼다.
 # - 공개 여부는 바꾸지 않는다(Public은 Public, Private은 Private). 보관본 공개는 TASK-22에서.
 # - 여러 번 실행해도 안전하다: 이미 옮겼거나 Archived면 건너뛴다.

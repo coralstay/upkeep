@@ -8,6 +8,13 @@
 # created_date: '2026-11-06'
 # updated_date: '2026-11-06'
 # ---
+# [왜] 사람 · AI 가 같은 키로 서명하고 GitHub 접속 키와 서명 키가 섞여, 커밋이 누구 것인지 구분할 수 없었다(옛 TASK-19, 지금 upkeep TASK-2).
+# [동작] 입력: ~/.ssh 의 공개 키 파일(Secretive 키 포함) · gh 인증 · Secretive 에이전트 소켓 → 처리: GitHub 에 키 4개(사람 접속 · 사람 서명 · AI
+#   서명 둘)를 없을 때만 등록, ~/.ssh/allowed_signers 를 human · ai-claude-code · ai-antigravity 로 분리, ~/.ssh/config 를
+#   Secretive 에이전트로, git 전역 서명 · noreply 이메일 설정 → 출력: 바뀐 설정 파일(처음 한 번 .bak-2026-11 백업), 진행 로그
+# [확인] 미검증 — 자동 테스트가 없다. 실사용: 2026-11 유저가 실행, 이후 모든 커밋 서명이 키별로 나뉘었다(git log %G? · %GK 로 확인, 예: Plan-Approved 는
+#   사람 키 coW0J4…).
+# [한계] 유저가 직접 실행한다(Touch ID · GitHub 인증). bash 3.2 에서 변수 바로 뒤 한글이 변수 이름으로 읽히는 문제를 겪었다(DRAFT-3).
 # TASK-19: 새 신원 적용. 여러 번 실행해도 안전하다(있는 키는 건너뛰고, 바꾸는 파일은 처음 한 번만 .bak-2026-11 으로 백업).
 # 하는 일
 #   1) GitHub에 키 4개 등록: 사람 접속(Secure Enclave), 사람 서명(Secure Enclave), AI 서명 Claude·Antigravity

@@ -1,3 +1,18 @@
+# ---
+# title: test_claude_config
+# description: ~/.claude/CLAUDE.md 기록이 원본과 같고 README 가 재적용 방법을 담는지 확인하는 테스트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# task: TASK-7
+# created_date: '2026-11-22'
+# updated_date: '2026-11-22'
+# ---
+# [왜] ~/.claude/CLAUDE.md 를 지우기 전에 기록을 남겨, 원본과 같은지 · 다시 적용하는 방법이 있는지 확인해야 했다(TASK-7).
+# [동작] 준비: claude-config/ 기록 · README, 백업의 SHA-256 → 실행: 기록 파일 해시 · README 문구를 읽음 → 단언: 원본과 같고, 상태 · 재적용 방법이 적혀
+#   있다
+# [확인] 이 파일 자체 — 테스트 9개. 2026-12-04 pytest 통과(TASK-10 Notes).
+# [한계] 원본 백업(~/githubs-backup/…)은 이 머신에만 있어 해시로 고정했다. ~/.claude/CLAUDE.md 삭제 자체는 머신 상태라 [수동 검증]이다.
 # TASK-7: ~/.claude/CLAUDE.md 를 claude-config/ 에 기록으로 남기고 지운다
 #
 # claude-config/ 의 기록이 원본과 같고, README 가 상태 · 재적용 방법을 담는지 확인한다.
