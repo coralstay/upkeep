@@ -1,3 +1,18 @@
+# ---
+# title: test_backlog_cleanup
+# description: 미병합 브랜치 task/TASK-1 병합과 운영 카드 상태 정리(TASK-8) 결과를 git 이력과 카드로 확인하는 테스트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# task: TASK-8
+# created_date: '2026-11-22'
+# updated_date: '2026-11-22'
+# ---
+# [왜] 미병합 브랜치 task/TASK-1(운영 카드 · runbooks · draft 18장)을 병합하고 카드 상태를 정리한 결과가 나중에 몰래 바뀌지 않았는지 지키려고(TASK-8).
+# [동작] 준비: 이 저장소 자체(git 이력 · backlog 파일) → 실행: git merge-base · 카드 파일 읽기 → 단언: 두 브랜치 끝이 HEAD 의 조상, 양쪽 내용이 있음, 수동
+#   검증 대기 카드는 Done 이 아님, ID 중복 없음
+# [확인] 이 파일 자체 — 테스트 7개. 2026-12-04 pytest 통과(TASK-10 Notes).
+# [한계] 저장소 자신의 이력 · 카드에 기댄다. TASK-2 · 3 · 4 가 나중에 Done 이 되면 수동 검증 대기 테스트를 고쳐야 한다.
 # TASK-8: 미병합 브랜치 task/TASK-1(운영 카드 TASK-1~6·runbooks·draft 18장) 병합과 카드 상태 정리
 #
 # 정리 결과는 git 이력과 백로그 파일에 남는다. 두 브랜치 끝(task/TASK-1, origin/main)이 HEAD 의 조상이고,

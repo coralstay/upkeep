@@ -1,3 +1,18 @@
+# ---
+# title: test_install_antigravity_rules
+# description: Antigravity 규칙 원본과 설치 스크립트를 가짜 HOME 에서 검증하는 테스트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# task: TASK-9
+# created_date: '2026-11-26'
+# updated_date: '2026-11-26'
+# ---
+# [왜] Antigravity 전역 규칙 설치가 사용자의 기존 규칙 파일을 덮거나 다른 전역 파일을 건드리면 안 됐다(TASK-9).
+# [동작] 준비: 가짜 HOME → 실행: install-antigravity-rules.sh 를 sh 로(새로 설치 · 같음 · 다름 · --force · 모르는 옵션) → 단언: 종료 코드 ·
+#   설치된 파일 내용 · 다른 파일 불변, 원본의 trigger · 문구 · 담당 표 미복사
+# [확인] 이 파일 자체 — 테스트 12개. 2026-12-04 pytest 통과(TASK-10 Notes).
+# [한계] 진짜 ~/.gemini 는 건드리지 않는다. Antigravity 가 규칙을 실제로 읽는지는 사람이 확인했다(Manual-Verified: TASK-9).
 # TASK-9: Antigravity 전역 규칙: 저장소별 담당 — 원본과 설치 스크립트(~/.gemini/config/rules/)
 #
 # 원본(agents/antigravity-repo-ownership.md)의 프론트매터 · 규칙 문구를 확인하고, 설치 스크립트를

@@ -8,6 +8,12 @@
 # created_date: '2026-11-06'
 # updated_date: '2026-11-06'
 # ---
+# [왜] AI 서명 키가 파일로 디스크에 있어 복사 · 유출될 수 있었다 — Secure Enclave 로 옮겨야 했다(옛 TASK-19 AC #7 · #8, 지금 upkeep TASK-2).
+# [동작] 입력: Secretive 에 미리 만든 키 ai-claude-code · ai-antigravity → 처리: git 서명 키를 Secretive 공개 키로 바꾸고
+#   allowed_signers 에 유효기간을 넣음 → 출력: 바뀐 설정 파일(처음 한 번 .bak-ai-2026-11 백업)
+# [확인] 미검증 — 자동 테스트가 없다. 실사용: 2026-11 이후 AI 커밋이 Secretive 키(ai-claude-code SHA256:ve62tQ1O…)로 서명된다.
+# [한계] 옛 AI 파일 키는 지우지 않는다(새 키로 서명이 되는 걸 확인한 뒤 따로 폐기). Secretive 가 가끔 서명을 거부 · 짧게 읽어
+#   실패한다(runbooks/secretive-short-read, DRAFT-17).
 # TASK-19 AC #7·#8: AI 서명 키를 파일에서 Secretive(Secure Enclave)로 옮기고, allowed_signers에 유효기간을 넣는다.
 # 전제: Secretive에 Touch ID 없이(Require Authentication 끔) 키 두 개를 만들어 두었다 — 이름 ai-claude-code, ai-antigravity
 # 여러 번 실행해도 안전하다. 바꾸는 파일은 처음 한 번만 .bak-ai-2026-11 로 백업한다.

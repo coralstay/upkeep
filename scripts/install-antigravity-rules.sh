@@ -9,6 +9,14 @@
 # created_date: '2026-11-26'
 # updated_date: '2026-11-26'
 # ---
+# [왜] 저장소를 에이전트별로 나눈 뒤(decision-25) Antigravity 에도 '남의 담당 저장소는 읽기만' 규칙을 매 세션 줘야 했다. 사용자의 기존 규칙 파일을 덮으면 안
+#   됐다(TASK-9).
+# [동작] 입력: [--force] → 처리: agents/antigravity-repo-ownership.md 를
+#   ~/.gemini/config/rules/coralstay-repo-ownership.md 와 비교해 없으면 설치, 같으면 그대로, 다르면 diff 를 보이고 멈춤(--force 일 때만 교체) →
+#   출력: 종료 코드 0(설치 · 같음) · 1(다름) · 2(사용법 오류)
+# [확인] tests/test_install_antigravity_rules.py 12개(가짜 HOME), shellcheck · dash -n 통과(TASK-9). 실사용: 2026-11-26
+#   유저가 설치하고 Antigravity 새 세션에서 규칙 수신 확인(Manual-Verified: TASK-9).
+# [한계] 모듈 규칙 파일 하나만 다룬다 — GEMINI.md · AGENTS.md 는 건드리지 않는다. 유저가 직접 실행한다.
 # TASK-9: 저장소별 담당 규칙을 Antigravity 전역 모듈 규칙으로 설치한다. 유저가 직접 실행한다.
 # 사용: scripts/install-antigravity-rules.sh [--force]
 # 종료 코드: 0 설치함 · 이미 같음, 1 다른 내용이 있어 덮지 않음, 2 사용법 오류
